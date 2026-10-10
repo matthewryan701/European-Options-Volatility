@@ -1,9 +1,11 @@
 import pandas as pd
 import yfinance as yf
 from fredapi import Fred
+import matplotlib.pyplot as plt
+import datetime
 
 # Downloading SPX daily price from yfinance
-spx = yf.download('^GSPC', '2026-01-01', '2026-08-02')
+spx = yf.download('^GSPC', '2026-01-01', pd.Timestamp.today())
 spx.columns = spx.columns.droplevel(1)
 
 # Downloading daily 3-month Treasury yield from FRED API
@@ -61,5 +63,3 @@ expiries = options.index.get_level_values('expiry')
 expiries = pd.to_datetime(expiries)
 
 options = options[(expiries >= min_date) & (expiries <= max_date)]
-
-print(options.info())
